@@ -15,6 +15,7 @@ function App() {
 
   useEffect(() => {
     setLoading(true);
+    
     // Bağlantıyı artık Vite'in çevre değişkeninden (veya canlı sunucudan) alıyoruz
     const baseUrl = import.meta.env.VITE_API_URL;
     let url = baseUrl;
@@ -36,14 +37,17 @@ function App() {
   }, [activeFilter]); 
 
   return (
+    // Mobil uyumluluk için dış boşluk (padding) p-4 md:p-8 olarak optimize edildi
     <div className="min-h-screen p-4 md:p-8 max-w-7xl mx-auto">
+      
+      {/* Üst Kısım: Başlık ve Filtreler */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 border-b border-slate-700 pb-6 gap-6">
         <div>
           <h1 className="text-4xl font-black text-emerald-500 tracking-wider">DEFENSE<span className="text-white">NEWS</span></h1>
           <p className="text-slate-400 mt-2 text-sm uppercase tracking-widest">Yapay Zeka, Teknoloji & Savunma Sanayi Akışı</p>
         </div>
         
-        {/* Yeni Kategori Butonları */}
+        {/* Kategori Butonları */}
         <div className="flex flex-wrap gap-2">
           {categories.map(cat => (
             <button 
@@ -56,6 +60,7 @@ function App() {
         </div>
       </header>
 
+      {/* Haberler Izgarası (Grid) */}
       {loading ? (
         <div className="text-center text-emerald-500 text-xl font-bold animate-pulse py-20">Sistemlere Bağlanılıyor... (Resimler analiz ediliyor)</div>
       ) : (
@@ -68,6 +73,7 @@ function App() {
               rel="noreferrer"
               className="block bg-slate-800 border border-slate-700 rounded-lg overflow-hidden hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-900/20 transition-all group flex flex-col h-full"
             >
+              {/* HABER GÖRSELİ */}
               <div className="relative h-48 w-full overflow-hidden bg-slate-900 border-b border-slate-700">
                 <img 
                   src={item.imageUrl || "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop"} 
@@ -77,6 +83,7 @@ function App() {
                 />
               </div>
 
+              {/* KART İÇERİĞİ */}
               <div className="p-6 flex flex-col flex-grow">
                 <div className="flex justify-between items-start mb-4">
                   <span className={`px-2 py-1 text-[10px] font-bold rounded uppercase tracking-wider border 
@@ -100,6 +107,20 @@ function App() {
           ))}
         </div>
       )}
+
+      {/* HUKUKİ SORUMLULUK REDDİ (DISCLAIMER) - FOOTER */}
+      <footer className="mt-16 pt-8 border-t border-slate-700/50 text-center pb-8">
+        <p className="text-slate-500 text-xs leading-relaxed max-w-3xl mx-auto">
+          <span className="font-bold text-slate-400">Yasal Uyarı:</span> Bu platform, ticari bir amaç gütmeyen, açık kaynaklı bir portfolyo (News Aggregator) projesidir. 
+          Sitede yer alan haber başlıkları, özetleri ve görselleri ilgili RSS sağlayıcılarına (Defense News, TechCrunch, SavunmaSanayiST vb.) aittir. 
+          İçeriklerin tüm fikri mülkiyet ve telif hakları orijinal yayıncılarına aittir. Telif hakkı, içerik kaldırma talepleri veya 
+          iletişim için lütfen geliştiriciyle irtibata geçiniz.
+        </p>
+        <p className="text-emerald-500/50 text-[10px] mt-4 font-mono tracking-widest uppercase">
+          Autonomous News Aggregator Engine v1.0
+        </p>
+      </footer>
+
     </div>
   );
 }
