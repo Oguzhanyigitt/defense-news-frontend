@@ -16,7 +16,7 @@ function App() {
   useEffect(() => {
     setLoading(true);
     
-    // Bağlantıyı artık Vite'in çevre değişkeninden (veya canlı sunucudan) alıyoruz
+    // Bağlantıyı Vite'in çevre değişkeninden alıyoruz
     const baseUrl = import.meta.env.VITE_API_URL;
     let url = baseUrl;
     
@@ -37,7 +37,6 @@ function App() {
   }, [activeFilter]); 
 
   return (
-    // Mobil uyumluluk için dış boşluk (padding) p-4 md:p-8 olarak optimize edildi
     <div className="min-h-screen p-4 md:p-8 max-w-7xl mx-auto">
       
       {/* Üst Kısım: Başlık ve Filtreler */}
@@ -114,7 +113,7 @@ function App() {
           <span className="font-bold text-slate-400">Yasal Uyarı:</span> Bu platform, ticari bir amaç gütmeyen, açık kaynaklı bir portfolyo (News Aggregator) projesidir. 
           Sitede yer alan haber başlıkları, özetleri ve görselleri ilgili RSS sağlayıcılarına (Defense News, TechCrunch, SavunmaSanayiST vb.) aittir. 
           İçeriklerin tüm fikri mülkiyet ve telif hakları orijinal yayıncılarına aittir. Telif hakkı, içerik kaldırma talepleri veya 
-          iletişim için lütfen geliştiriciyle irtibata geçiniz.
+          iletişim için lütfen geliştiriciyle irtibata geçiniz: <a href="mailto:oguzygt.28@gmail.com" className="text-emerald-500 hover:text-emerald-400 transition-colors font-medium">oguzygt.28@gmail.com</a>
         </p>
         <p className="text-emerald-500/50 text-[10px] mt-4 font-mono tracking-widest uppercase">
           Autonomous News Aggregator Engine v1.0
